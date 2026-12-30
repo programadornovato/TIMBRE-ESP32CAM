@@ -42,12 +42,12 @@ Paso a paso animado: **[ver la presentación](https://programadornovato.github.i
 
 ## ⚡ Grabar el firmware
 
-> 🚧 **`firmware.bin` se publicará en cuanto termine de compilarse.** Mientras tanto puedes generarlo con `compilar.bat`. El proyecto todavía no se ha probado en una placa real.
+> 🚧 **Versión 1.0.0 en pruebas:** compila sin errores, pero todavía no se ha probado en una placa real.
 
 1. Pon la ESP32-CAM en su base y conéctala con un cable USB **de datos**.
 2. Abre https://esptool.spacehuhn.com en Chrome o Edge y pulsa **Connect**.
 3. Pulsa **Erase** y espera. Esto borra lo que tenía la placa.
-4. Dirección **`0x0`**, elige `firmware/firmware.bin` y pulsa **Program**.
+4. Dirección **`0x0`**, elige **[`firmware.bin`](firmware/firmware.bin)** y pulsa **Program**.
 5. Pulsa **Disconnect** y presiona **RST**.
 
 ## 🤖 Crear el bot de Telegram
