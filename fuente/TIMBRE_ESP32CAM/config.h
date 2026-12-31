@@ -4,7 +4,7 @@
 // =====================================================================
 #pragma once
 
-#define VERSION_FIRMWARE "1.0.0"
+#define VERSION_FIRMWARE "1.0.1"
 
 // ---------- Botón y buzzer ----------
 // Estos pines están libres en la ESP32-CAM AI-Thinker porque no usamos la microSD.

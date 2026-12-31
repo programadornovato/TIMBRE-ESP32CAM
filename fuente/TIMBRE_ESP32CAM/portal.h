@@ -21,7 +21,7 @@ h1{font-size:22px;margin:0 0 4px}p{color:#9eb5cb;font-size:14px;line-height:1.4}
 label{display:block;margin:14px 0 5px;font-weight:bold;font-size:14px}
 input,select{width:100%;box-sizing:border-box;padding:11px;border-radius:8px;border:1px solid #3b5a77;background:#0b1a2b;color:#fff;font-size:16px}
 button{width:100%;margin-top:20px;padding:13px;border:0;border-radius:9px;background:#19b6d6;color:#04121d;font-size:17px;font-weight:bold}
-small{color:#7f98b0}a{color:#5fe0ff}img{width:100%;border-radius:10px;margin-top:12px}
+small{color:#7f98b0}.puesto::placeholder{color:#fff;opacity:1;letter-spacing:2px}.ok{color:#5CFF9D}a{color:#5fe0ff}img{width:100%;border-radius:10px;margin-top:12px}
 </style>
 )CSS";
 
@@ -81,24 +81,30 @@ static void paginaPortal() {
   }
   h += F("<input id=s name=ssid placeholder='o escribe el nombre' value='");
   h += escaparHtml(ajustes.ssid);
-  h += F("'><label>Contraseña del Wi-Fi</label><input name=clave type=password placeholder='");
-  h += ajustes.clave.length() ? F("(déjala vacía para no cambiarla)") : F("contraseña");
-  h += F("'><label>Token del bot de Telegram</label><input name=token autocomplete=off placeholder='");
-  if (ajustes.token.isEmpty()) {
-    h += F("123456789:AA...'>");
+  h += F("'><label>Contraseña del Wi-Fi</label><input name=clave type=password autocomplete=new-password ");
+  // Los asteriscos son solo un adorno (placeholder): el campo se manda vacío,
+  // y vacío significa "no cambiar". La contraseña real nunca sale de la placa.
+  if (ajustes.clave.length()) {
+    h += F("class=puesto placeholder='************'><small><span class=ok>✔ Guardada.</span> Escribe solo si quieres cambiarla o si cambias de red.</small>");
   } else {
-    h += F("(déjalo vacío para no cambiarlo)'><small>Guardado: <b>");
+    h += F("placeholder='contraseña'>");
+  }
+  h += F("<label>Token del bot de Telegram</label><input name=token autocomplete=off ");
+  if (ajustes.token.isEmpty()) {
+    h += F("placeholder='123456789:AA...'>");
+  } else {
+    h += F("class=puesto placeholder='************'><small><span class=ok>✔ Guardado:</span> <b>");
     h += escaparHtml(ocultar(ajustes.token));
-    h += F("</b></small><br>");
+    h += F("</b>. Escribe solo si quieres cambiarlo.</small><br>");
   }
   h += F("<small>Te lo da <b>@BotFather</b> al crear el bot con /newbot.</small>"
-         "<label>API key de DeepSeek (opcional, para la IA)</label><input name=iakey autocomplete=off placeholder='");
+         "<label>API key de DeepSeek (opcional, para la IA)</label><input name=iakey autocomplete=off ");
   if (ajustes.iaKey.isEmpty()) {
-    h += F("sk-...'>");
+    h += F("placeholder='sk-...'>");
   } else {
-    h += F("(déjala vacía para no cambiarla)'><small>Guardada: <b>");
+    h += F("class=puesto placeholder='************'><small><span class=ok>✔ Guardada:</span> <b>");
     h += escaparHtml(ocultar(ajustes.iaKey));
-    h += F("</b></small><br>");
+    h += F("</b>. Escribe solo si quieres cambiarla.</small><br>");
   }
   h += F("<small>Se crea en <b>platform.deepseek.com</b>. Sin ella el timbre funciona igual, pero sin descripción.</small>"
          "<label>Tu chat ID (opcional)</label><input name=chat inputmode=numeric placeholder='vacío = el primero que mande /start' value='");

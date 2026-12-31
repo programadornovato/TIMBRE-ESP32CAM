@@ -42,7 +42,7 @@ Paso a paso animado: **[ver la presentación](https://programadornovato.github.i
 
 ## ⚡ Grabar el firmware
 
-> 🚧 **Versión 1.0.0 en pruebas:** compila sin errores, pero todavía no se ha probado en una placa real.
+> 🚧 **Versión 1.0.1 en pruebas:** ya arranca en una placa real; falta terminar de probar todas las funciones.
 
 1. Pon la ESP32-CAM en su base y conéctala con un cable USB **de datos**.
 2. Abre https://esptool.spacehuhn.com en Chrome o Edge y pulsa **Connect**.
